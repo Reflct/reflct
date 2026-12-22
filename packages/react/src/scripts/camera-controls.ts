@@ -1441,3 +1441,10 @@ export class CameraControlsScript extends PcScript {
     }
   }
 }
+
+// Define an own static property so PlayCanvas recognizes the script name.
+Object.defineProperty(CameraControlsScript, "scriptName", {
+  value: "cameraControlsScript",
+  writable: true,
+  configurable: true,
+});

@@ -1,7 +1,7 @@
 import {
   ADDRESS_CLAMP_TO_EDGE,
   createGraphicsDevice,
-  createShaderFromCode,
+  ShaderUtils,
   DEVICETYPE_WEBGL2,
   drawQuadWithShader,
   FILTER_NEAREST,
@@ -99,13 +99,14 @@ export class HdrLinearCameraPath {
     }
     app.scene.exposure = 1;
 
-    this.blitShader = createShaderFromCode(
-      app.graphicsDevice,
-      BLIT_VS,
-      BLIT_FS,
-      "viewerHdrFinalBlit",
-      { vertex_position: SEMANTIC_POSITION },
-    );
+    this.blitShader = ShaderUtils.createShader(app.graphicsDevice, {
+      uniqueName: "viewerHdrFinalBlit",
+      attributes: {
+        vertex_position: SEMANTIC_POSITION,
+      },
+      vertexGLSL: BLIT_VS,
+      fragmentGLSL: BLIT_FS,
+    });
 
     this.onPostRender = () => this.blitToCanvas();
     app.on("postrender", this.onPostRender);
