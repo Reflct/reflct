@@ -188,3 +188,10 @@ export class HitPointsScript extends pc.Script {
     this.onCameraUpdate();
   }
 }
+
+// Define an own static property so PlayCanvas recognizes the script name.
+Object.defineProperty(HitPointsScript, "scriptName", {
+  value: "hitPointsScript",
+  writable: true,
+  configurable: true,
+});

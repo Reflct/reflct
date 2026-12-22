@@ -544,7 +544,6 @@ const Canvas: React.FC<Props> = ({ className, uiChild, hitPoint }) => {
             // Add model component
             newEntity.addComponent("gsplat", {
               asset: loadedAsset,
-              unified: false,
             });
 
             // Set transform
